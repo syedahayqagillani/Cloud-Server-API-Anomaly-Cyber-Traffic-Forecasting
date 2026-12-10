@@ -238,6 +238,9 @@ st.markdown(
 )
 
 PROJECT_A_URL = "https://ai-photo-colorizer.streamlit.app/"
+PROJECT_A_GITHUB_URL = "https://github.com/syedahayqagillani/AI-old-photo-colorizer"
+PROJECT_A_COLAB_URL = "https://colab.research.google.com/drive/1R8RpR85OgF_PqSEZw4ni-evtz94SzskG?usp=sharing"
+
 GITHUB_REPO_URL = "https://github.com/syedahayqagillani/Cloud-Server-API-Anomaly-Cyber-Traffic-Forecasting"
 SLIDES_URL = (
     "https://docs.google.com/presentation/d/1XeulspeuageKvMEvl2RBPILtcX9lGK_r/"
@@ -250,6 +253,7 @@ REPORT_URL = (
 YOUTUBE_URL = "https://youtu.be/Z0TWQcFTBI0?si=njssPurfpxcKMyC5"
 LINKEDIN_URL = "https://lnkd.in/p/d5QufwMC"
 DATASET_URL = "https://www.kaggle.com/datasets/mrwellsdavid/unsw-nb15"
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 USERS_FILE = os.path.join(BASE_DIR, "users_data.json")
 DEFAULT_USERS = {"hayqa@demo.com": "12345"}
@@ -536,8 +540,8 @@ def show_dashboard():
             """
             <div class="card-sky">
                 <h3>PROJECT A</h3>
-                <p><strong>ASL Sign Language Classifier</strong><br>
-                Deep learning sign language classification application.</p>
+                <p><strong>AI Old Photo Colorizer</strong><br>
+                U-Net with ResNet18 encoder in LAB color space (PSNR 26.35 dB, SSIM 0.9443).</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -573,27 +577,66 @@ def render_project_a():
     st.markdown(
         """
         <div class="soft-header">
-            <h1>PROJECT A — ASL Sign Language Classifier</h1>
-            <p>Deep learning sign language classification application</p>
+            <h1>PROJECT A — AI Old Photo Colorizer</h1>
+            <p>Deep learning old photo colorization using U-Net + ResNet18 encoder in LAB color space</p>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    st.link_button("Open ASL Sign Language Classifier", PROJECT_A_URL, type="primary")
+    col_btn1, col_btn2, col_btn3 = st.columns(3)
+    with col_btn1:
+        st.link_button("Open Live Streamlit App", PROJECT_A_URL, type="primary")
+    with col_btn2:
+        st.link_button("GitHub Repository", PROJECT_A_GITHUB_URL)
+    with col_btn3:
+        st.link_button("Google Colab Notebook", PROJECT_A_COLAB_URL)
+
+    st.markdown("<br>", unsafe_allow_html=True)
+
+    m1, m2, m3, m4 = st.columns(4)
+    with m1:
+        st.markdown(
+            '<div class="metric-blue"><strong>Test PSNR</strong>'
+            '<h2 style="margin:0.2rem 0;color:#1d4ed8;">26.35 dB</h2>'
+            '<small>vs 23.06 dB Gray Baseline</small></div>',
+            unsafe_allow_html=True,
+        )
+    with m2:
+        st.markdown(
+            '<div class="metric-mint"><strong>Test SSIM</strong>'
+            '<h2 style="margin:0.2rem 0;color:#0f766e;">0.9443</h2>'
+            '<small>vs 0.934 Gray Baseline</small></div>',
+            unsafe_allow_html=True,
+        )
+    with m3:
+        st.markdown(
+            '<div class="metric-peach"><strong>Dataset Size</strong>'
+            '<h2 style="margin:0.2rem 0;color:#c2410c;">6,000</h2>'
+            '<small>csr/Image-Colorization (5.4k Train)</small></div>',
+            unsafe_allow_html=True,
+        )
+    with m4:
+        st.markdown(
+            '<div class="metric-lemon"><strong>Architecture</strong>'
+            '<h2 style="margin:0.2rem 0;color:#a16207;">U-Net + ResNet18</h2>'
+            '<small>LAB Space · ~14M Params</small></div>',
+            unsafe_allow_html=True,
+        )
+
     st.markdown("<br>", unsafe_allow_html=True)
     st.markdown(
         """
         <div class="card-sky">
             <h4 style="margin-top:0;color:#143652;">What This App Does &amp; What You Get</h4>
             <p style="margin-bottom:0.5rem;">
-                Real-time American Sign Language (ASL) alphabet recognition powered by <strong>MobileNetV2</strong> transfer learning, <strong>TensorFlow</strong>, <strong>OpenCV</strong>, and <strong>Streamlit</strong>, with dynamic cloud weight downloading via <strong>gdown</strong>.
+                End-to-end deep learning system built with <strong>PyTorch</strong>, <strong>OpenCV</strong>, and <strong>Streamlit</strong> that converts black-and-white photographs into plausible color images while preserving original detail and sharpness.
             </p>
             <ul style="margin-bottom:0;">
-                <li><strong>29 ASL Classes:</strong> Recognizes A–Z letters plus <code>space</code>, <code>del</code>, and <code>nothing</code>.</li>
-                <li><strong>Live Webcam &amp; Frame Processing:</strong> Captures and decodes RGB frames resized to <code>224×224</code> with normalized pixel values.</li>
-                <li><strong>Strict 90% Confidence Filter:</strong> Reduces false or unclear sign predictions during live inference.</li>
-                <li><strong>Interactive Web Interface:</strong> Live camera input and sidebar controls hosted on Streamlit Cloud.</li>
+                <li><strong>LAB Color Space Prediction:</strong> Takes the luminance (<code>L</code>) channel from the grayscale input and predicts color channels (<code>a</code>, <code>b</code>) scaled to <code>[-1, 1]</code> via <code>tanh</code>, then merges back with full-resolution <code>L</code>.</li>
+                <li><strong>U-Net &amp; ResNet18 Backbone:</strong> Uses an ImageNet-pretrained ResNet18 encoder with five decoder blocks and skip connections trained using Smooth L1 loss and AdamW.</li>
+                <li><strong>Interactive Color Controls:</strong> Upload a B&amp;W photo or choose a sample, adjust the color-strength slider, compare input and output side by side, and download the colorized image.</li>
+                <li><strong>Evaluated on 300 Held-Out Test Images:</strong> Achieves <code>26.35 dB</code> PSNR and <code>0.9443</code> SSIM over the no-color baseline.</li>
             </ul>
         </div>
         """,
@@ -831,35 +874,30 @@ def render_project_b():
         "Unknown" if v == -1 else ("Attack (1)" if v == 1 else "Normal (0)")
         for v in y_sample[:n_show]
     ]
-    result_list = [
-        "N/A" if a == -1 else ("Correct" if a == p else "Mismatch")
-        for a, p in zip(y_sample[:n_show], preds_15)
-    ]
+    result_list = ["Attack (1)" if p == 1 else "Normal (0)" for p in preds_15]
 
     batch_df = pd.DataFrame({
-        "Window": [f"W-{i}" for i in range(n_show)],
-        "Attack_Prob": np.round(probs_15, 4),
+        "Window": np.arange(n_show),
+        "Attack Prob (%)": np.round(probs_15 * 100, 2),
+        "Predicted": result_list,
         "Actual": actual_list,
-        "Predicted": ["Attack (1)" if p == 1 else "Normal (0)" for p in preds_15],
-        "Result": result_list,
     })
-
-    st.markdown('<div class="card-lavender">', unsafe_allow_html=True)
-    tab1, tab2 = st.tabs(["Predictions Table", "Attack Probability Chart"])
-    with tab1:
-        st.dataframe(batch_df, use_container_width=True, hide_index=True)
-    with tab2:
-        chart_data = batch_df.set_index("Window")[["Attack_Prob"]]
-        chart_data.index.name = None
-        st.bar_chart(chart_data, color="#7c3aed")
-    st.markdown("</div>", unsafe_allow_html=True)
+    st.dataframe(batch_df, use_container_width=True, hide_index=True)
+    st.bar_chart(batch_df.set_index("Window")["Attack Prob (%)"])
 
 
-if not st.session_state.logged_in:
-    show_auth_screen()
-elif st.session_state.active_project == "A":
-    render_project_a()
-elif st.session_state.active_project == "B":
-    render_project_b()
-else:
-    show_dashboard()
+def main():
+    if not st.session_state.logged_in:
+        show_auth_screen()
+        return
+
+    if st.session_state.active_project == "A":
+        render_project_a()
+    elif st.session_state.active_project == "B":
+        render_project_b()
+    else:
+        show_dashboard()
+
+
+if __name__ == "__main__":
+    main()
