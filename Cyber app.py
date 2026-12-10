@@ -237,8 +237,8 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-PROJECT_A_URL = "https://asl-sign-language-classifier-amna-hxatc4knuxzaybcsttkkcx.streamlit.app/"
-GITHUB_REPO_URL = "https://github.com/amnaibrar56-tech/Cloud-Server-API-Anomaly-Cyber-Traffic-Forecasting"
+PROJECT_A_URL = "https://ai-photo-colorizer.streamlit.app/"
+GITHUB_REPO_URL = "https://github.com/syedahayqagillani/Cloud-Server-API-Anomaly-Cyber-Traffic-Forecasting"
 SLIDES_URL = (
     "https://docs.google.com/presentation/d/1XeulspeuageKvMEvl2RBPILtcX9lGK_r/"
     "edit?usp=sharing&ouid=103764053973789051235&rtpof=true&sd=true"
@@ -247,12 +247,12 @@ REPORT_URL = (
     "https://docs.google.com/document/d/1EgwD2Un9YHWEJDCXg4NjmU4mpZ5wDLvO/"
     "edit?usp=sharing&ouid=103764053973789051235&rtpof=true&sd=true"
 )
-YOUTUBE_URL = "https://youtu.be/4EfNxqeD-tI?si=UOynD-NkTGngYBx7"
+YOUTUBE_URL = "https://youtu.be/Z0TWQcFTBI0?si=njssPurfpxcKMyC5"
 LINKEDIN_URL = "https://lnkd.in/p/d5QufwMC"
 DATASET_URL = "https://www.kaggle.com/datasets/mrwellsdavid/unsw-nb15"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 USERS_FILE = os.path.join(BASE_DIR, "users_data.json")
-DEFAULT_USERS = {"amna@demo.com": "12345"}
+DEFAULT_USERS = {"hayqa@demo.com": "12345"}
 
 
 def _normalize_users(users_dict):
@@ -456,7 +456,7 @@ def show_auth_screen():
 
         with tab_login:
             with st.form("login_form"):
-                email = st.text_input("Email", placeholder="amna@demo.com")
+                email = st.text_input("Email", placeholder="hayqa@demo.com")
                 password = st.text_input("Password", type="password", placeholder="12345")
                 submitted = st.form_submit_button("Login", type="primary")
                 if submitted:
@@ -501,7 +501,7 @@ def show_auth_screen():
             """
             <div class="card-mint">
                 <strong>Demo Credentials</strong><br><br>
-                Email: <code>amna@demo.com</code><br>
+                Email: <code>hayqa@demo.com</code><br>
                 Password: <code>12345</code><br><br>
                 <small>New sign-ups work immediately in this session and also update <code>users_data.json</code>. On full Streamlit Cloud container reboots, uncommitted local files may reset unless committed to GitHub.</small>
             </div>
