@@ -251,7 +251,7 @@ REPORT_URL = (
     "edit?usp=sharing&ouid=103764053973789051235&rtpof=true&sd=true"
 )
 YOUTUBE_URL = "https://youtu.be/Z0TWQcFTBI0?si=njssPurfpxcKMyC5"
-LINKEDIN_URL = "https://lnkd.in/p/d5QufwMC"
+LINKEDIN_URL = "https://lnkd.in/p/ggEudtMd"
 DATASET_URL = "https://www.kaggle.com/datasets/mrwellsdavid/unsw-nb15"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
